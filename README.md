@@ -1,14 +1,30 @@
 # PWG: procedural world generation
 
-A small, Dwarf-Fortress-like world generator in C++. It builds a continent from layered noise, adds oceans, mountains, rivers, a climate with deserts, forests, snow and glaciers, and then lets a few civilizations settle and spread over the land. Every world comes from a seed, so the same seed always gives the same map and history.
+**A small, Dwarf-Fortress-like world generator in C++17: continents, rivers, climate and biomes from a seed, then civilizations that settle and spread over the map.**
 
-![world for seed 42 after 25 years](docs/world_42.png)
+[![CI](https://github.com/fekoester/PWG/actions/workflows/ci.yml/badge.svg)](https://github.com/fekoester/PWG/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C.svg)
+![header-only](https://img.shields.io/badge/library-header--only-informational.svg)
 
-*Seed 42 after 25 years. Squares are towns, coloured by civilization.*
+<p align="center">
+  <img src="docs/history_42.gif" width="640" alt="Towns of several civilizations spreading over a generated continent, years 0 to 40">
+</p>
+<p align="center"><em>Seed 42, years 0 to 40 (one frame every 2 years). Squares are towns, coloured by civilization; brown is mountain, yellow desert, dark green forest, white glacier.</em></p>
 
-| height · temperature · moisture (seed 42) | another seed (7) |
-|---|---|
-| ![layers](docs/layers_42.png) | ![seed 7](docs/world_7_small.png) |
+PWG builds a continent from layered noise and adds oceans, mountains, rivers and lakes. It then computes a climate with deserts, forests, snow and glaciers. Finally a few civilizations (humans, orcs, elves, dwarfs, halflings) settle the land and found new towns year by year. Every world comes from a seed, so the same seed always gives the same map and history.
+
+| seed 42 after 25 years | height · temperature · moisture (seed 42) | another seed (7) |
+|---|---|---|
+| ![world for seed 42 after 25 years](docs/world_42.png) | ![layers](docs/layers_42.png) | ![seed 7](docs/world_7_small.png) |
+
+## Quick start
+
+```bash
+sudo apt install libsfml-dev zlib1g-dev doctest-dev   # Debian / Ubuntu
+make
+./ProcWorld --seed 42 --years 25                      # opens the viewer; right click advances a year
+```
 
 ## Build
 
@@ -81,3 +97,15 @@ pwg::World world = pwg::generateWorld(p);
 pwg::History history = pwg::spawnCivilizations(world);
 for (int y = 0; y < 25; y++) pwg::processYear(world, history);
 ```
+
+The history GIF at the top was made with the headless build: `./ProcWorld-headless --seed 42 --years Y --export yY.png --no-window` for Y = 0, 2, …, 40, then the frames were joined into a GIF.
+
+## Related projects
+
+- [World-Simulation](https://github.com/fekoester/World-Simulation): neural-network organisms evolving on a Perlin-noise island.
+- [PPS](https://github.com/fekoester/PPS): the Primordial Particle System, where cell-like structures emerge from one motion law.
+- [Ant-Simulation](https://github.com/fekoester/Ant-Simulation): ant colonies foraging with pheromone trails.
+
+## Licence
+
+MIT, see [`LICENSE`](LICENSE). FastNoise in `third_party/` keeps its own MIT licence.
